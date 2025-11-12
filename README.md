@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BullishSight
 
-## Getting Started
+**Spot Bullish Divergence Smarter**
 
-First, run the development server:
+BullishSight is a lightweight tool that helps crypto traders automatically detect bullish divergences using linear regression on price and RSI data. It identifies statistically significant divergences over a configurable window of candles and works best when paired with other trading tools for improved decision-making.
+
+## Features
+
+- Detects bullish divergences automatically using linear regression slopes
+- Works on closing prices only, ignoring wicks
+- Lightweight and easy to integrate
+- Free and continuously maintained
+- Real-time market data from KuCoin
+
+## Installation
+
+### Requirements
+
+- Node.js v18+
+- npm
+
+### Steps
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/yourusername/BullishSight.git
+
+# 2. Navigate to the project directory
+cd BullishSight
+
+# 3. Install dependencies
+npm install
+
+# 4. Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+After running `npm run dev`, open [http://localhost:3000](http://localhost:3000) in your browser to start analyzing price data and detecting bullish divergences.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The application provides a web interface where you can:
 
-## Learn More
+1. Select different time periods (5m, 15m, 1h, 4h, 1d, 1w)
+2. View real-time candlestick charts with RSI indicators
+3. Automatically detect bullish divergences across multiple trading pairs
+4. See divergence strength and slope calculations
 
-To learn more about Next.js, take a look at the following resources:
+The tool uses linear regression to calculate slopes for price and RSI over a window of candles, identifying when price is making lower lows while RSI is making higher lows—a classic bullish divergence pattern.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How It Works
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+BullishSight uses linear regression to analyze price and RSI trends over a configurable window (default: 50 candles) to detect bullish divergence. The algorithm:
 
-## Deploy on Vercel
+1. Calculates RSI values from closing prices
+2. Computes linear regression slopes for both price and RSI
+3. Identifies when price slope is negative (downward) while RSI slope is positive (upward)
+4. Filters results based on statistical significance thresholds
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This approach reduces noise from trivial price swings and focuses on statistically significant divergences.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## About
+
+BullishSight is designed to be paired with other trading tools and indicators for more robust decision-making. It's not financial advice—always conduct your own research and consult with qualified financial advisors before making investment decisions.
+
+For support, questions, or feedback, reach out on Telegram: [@sushant_tripathee](https://t.me/sushant_tripathee)
+
+## Donations
+
+BullishSight is provided completely free. Donations help continue development, keep the tool free for everyone, and add new features and enhancements.
+
+Even a small contribution makes a difference and is greatly appreciated. Thank you for supporting the development of BullishSight.
+
+Visit the [Donate page](/donate) to see available donation options.
+
+## License
+
+This project is open source and available under the MIT License.
+
+## Disclaimer
+
+This tool is for informational purposes only and should not be considered as financial advice. Market data is provided by KuCoin. Always conduct your own research and consult with a qualified financial advisor before making any investment decisions.
